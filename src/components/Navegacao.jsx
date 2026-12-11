@@ -16,13 +16,13 @@ export default function Navegacao({ posicao = "inferior" }) {
 
   return (
     <nav className={`${styles.nav} ${styles[posicao]}`} aria-label="Navegação">
-      <NavLink to="/cardapio" className={classe}>
-        <IconeMenu />
-        <span>Cardápio</span>
-      </NavLink>
       <NavLink to="/" end className={classe}>
         <IconeCasa />
         <span>Início</span>
+      </NavLink>
+      <NavLink to="/cardapio" className={classe}>
+        <IconeMenu />
+        <span>Cardápio</span>
       </NavLink>
       <NavLink to="/carrinho" className={() => classe({ isActive: noCarrinho })}>
         <span className={styles.icone}>
