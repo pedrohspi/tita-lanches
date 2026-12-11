@@ -55,6 +55,9 @@ export function srcImagem(item) {
 export function montarMensagem(carrinho, cliente) {
   const linhas = [`*Novo pedido — ${CONFIG.nomeLoja}*`, ""];
 
+  linhas.push("*Cliente*", `Nome: ${cliente.nome}`, `Telefone: ${cliente.telefone}`, "");
+
+  linhas.push("*Pedido*");
   carrinho.forEach((item, i) => {
     const qtd = item.quantidade || 1;
     linhas.push(`*${i + 1}. ${qtd}x ${item.nome}* — ${formatarPreco(totalDoItem(item))}`);
@@ -65,18 +68,7 @@ export function montarMensagem(carrinho, cliente) {
     }
     if (item.observacao) linhas.push(`   Obs: ${item.observacao}`);
   });
-
-  const sub = subtotal(carrinho);
-  const frete = taxaEntrega(cliente.bairro);
-
-  linhas.push("", `Subtotal: ${formatarPreco(sub)}`);
-  if (frete === null) {
-    linhas.push("Entrega: a combinar", `*Total: ${formatarPreco(sub)} + entrega*`, "");
-  } else {
-    linhas.push(`Entrega: ${formatarPreco(frete)}`, `*Total: ${formatarPreco(sub + frete)}*`, "");
-  }
-
-  linhas.push("*Cliente*", `Nome: ${cliente.nome}`, `Telefone: ${cliente.telefone}`, "");
+  linhas.push("");
 
   linhas.push("*Endereço*", `${cliente.rua}, ${cliente.numero} — ${cliente.bairro}`);
   if (cliente.complemento) linhas.push(`Complemento: ${cliente.complemento}`);
@@ -88,6 +80,17 @@ export function montarMensagem(carrinho, cliente) {
     linhas.push(`Troco para: ${formatarPreco(lerValor(cliente.troco))}`);
   }
   if (cliente.pagamento === "Pix") linhas.push("Vou enviar o comprovante aqui.");
+  linhas.push("");
+
+  const sub = subtotal(carrinho);
+  const frete = taxaEntrega(cliente.bairro);
+
+  linhas.push(`Subtotal: ${formatarPreco(sub)}`);
+  if (frete === null) {
+    linhas.push("Entrega: a combinar", `*Total: ${formatarPreco(sub)} + entrega*`);
+  } else {
+    linhas.push(`Entrega: ${formatarPreco(frete)}`, `*Total: ${formatarPreco(sub + frete)}*`);
+  }
 
   return linhas.join("\n");
 }
