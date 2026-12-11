@@ -37,7 +37,7 @@ export default function Endereco() {
             <Campo rotulo="Complemento" opcional placeholder="ex: ap 102" {...props("complemento")} />
           </div>
         </form>
-        <RodapeTotal textoBotao="Avançar" onAvancar={avancar} />
+        <RodapeTotal comFrete textoBotao="Avançar" onAvancar={avancar} />
       </div>
     </div>
   );
