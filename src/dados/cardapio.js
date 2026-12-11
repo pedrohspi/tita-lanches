@@ -17,9 +17,6 @@ const ESCOLHA_LANCHE = {
   opcoes: ["Catupiry", "Cheddar"],
 };
 
-const SABORES_LATA = ["Coca-Cola", "Guaraná", "Fanta Laranja", "Fanta Uva", "Sprite"];
-const SABORES_1L = ["Coca-Cola", "Guaraná"];
-
 export const CARDAPIO = [
   {
     id: "lanches",
@@ -43,8 +40,13 @@ export const CARDAPIO = [
     nome: "Bebidas",
     aceitaAdicionais: false,
     itens: [
-      { id: "refri-lata", nome: "Refrigerante lata 350ml", preco: 6.0, descricao: "Coca-Cola, Guaraná, Fanta Laranja, Fanta Uva ou Sprite", imagem: "refri-lata.jpg", escolha: { rotulo: "Sabor", titulo: "Escolha o sabor", opcoes: SABORES_LATA } },
-      { id: "refri-1l", nome: "Refrigerante 1 litro", preco: 10.0, descricao: "Coca-Cola ou Guaraná", imagem: "refri-1l.jpg", escolha: { rotulo: "Sabor", titulo: "Escolha o sabor", opcoes: SABORES_1L } },
+      { id: "coca-lata", nome: "Coca-Cola lata", preco: 6.0, descricao: "Lata 350ml", imagem: "lata-coca.jpg" },
+      { id: "guarana-lata", nome: "Guaraná lata", preco: 6.0, descricao: "Lata 350ml", imagem: "lata-guarana.jpg" },
+      { id: "fanta-laranja-lata", nome: "Fanta Laranja lata", preco: 6.0, descricao: "Lata 350ml", imagem: "lata-fanta-laranja.jpg" },
+      { id: "fanta-uva-lata", nome: "Fanta Uva lata", preco: 6.0, descricao: "Lata 350ml", imagem: "lata-fanta-uva.jpg" },
+      { id: "sprite-lata", nome: "Sprite lata", preco: 6.0, descricao: "Lata 350ml", imagem: "lata-sprite.jpg" },
+      { id: "coca-1l", nome: "Coca-Cola 1 litro", preco: 10.0, descricao: "Garrafa 1 litro", imagem: "1l-coca.jpg" },
+      { id: "guarana-1l", nome: "Guaraná 1 litro", preco: 10.0, descricao: "Garrafa 1 litro", imagem: "1l-guarana.jpg" },
     ],
   },
   // TODO: itens dos cuscuzes (categoria vazia não aparece)
