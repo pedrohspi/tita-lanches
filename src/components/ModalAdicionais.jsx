@@ -3,15 +3,15 @@ import Botao from "./Botao";
 import Contador from "./Contador";
 import ImagemLanche from "./ImagemLanche";
 import { IconeCarrinho } from "./Icones";
-import { ADICIONAIS, OPCOES_INCLUSAS } from "../dados/cardapio";
+import { ADICIONAIS } from "../dados/cardapio";
 import { formatarPreco, totalDoItem } from "../utils/pedido";
 import styles from "./ModalAdicionais.module.css";
 
-export default function ModalAdicionais({ item, aceitaAdicionais, onAdicionar, onFechar }) {
+export default function ModalAdicionais({ item, escolha, aceitaAdicionais, onAdicionar, onFechar }) {
   const [adicionais, setAdicionais] = useState(() =>
     aceitaAdicionais ? ADICIONAIS.map((a) => ({ ...a, quantidade: 0 })) : [],
   );
-  const [inclusa, setInclusa] = useState(aceitaAdicionais ? OPCOES_INCLUSAS[0] : "");
+  const [valorEscolha, setValorEscolha] = useState(escolha?.opcoes[0] ?? "");
   const [observacao, setObservacao] = useState("");
   const caixa = useRef(null);
 
@@ -40,7 +40,7 @@ export default function ModalAdicionais({ item, aceitaAdicionais, onAdicionar, o
       imagem: item.imagem || null,
       preco: item.preco,
       quantidade: 1,
-      inclusa,
+      escolha: escolha ? { rotulo: escolha.rotulo, valor: valorEscolha } : null,
       adicionais: adicionais.filter((a) => a.quantidade > 0),
       observacao: observacao.trim(),
     });
@@ -59,13 +59,13 @@ export default function ModalAdicionais({ item, aceitaAdicionais, onAdicionar, o
           <ImagemLanche item={item} className={styles.foto} />
         </div>
 
-        {aceitaAdicionais && (
+        {escolha && (
           <>
-            <h3>Incluso no lanche</h3>
+            <h3>{escolha.titulo}</h3>
             <div className={styles.inclusas}>
-              {OPCOES_INCLUSAS.map((o) => (
+              {escolha.opcoes.map((o) => (
                 <label key={o}>
-                  <input type="radio" name="inclusa" value={o} checked={inclusa === o} onChange={() => setInclusa(o)} />
+                  <input type="radio" name="escolha" value={o} checked={valorEscolha === o} onChange={() => setValorEscolha(o)} />
                   {o}
                 </label>
               ))}

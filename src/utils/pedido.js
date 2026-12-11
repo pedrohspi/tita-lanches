@@ -58,7 +58,7 @@ export function montarMensagem(carrinho, cliente) {
   carrinho.forEach((item, i) => {
     const qtd = item.quantidade || 1;
     linhas.push(`*${i + 1}. ${qtd}x ${item.nome}* — ${formatarPreco(totalDoItem(item))}`);
-    if (item.inclusa) linhas.push(`   Com: ${item.inclusa}`);
+    if (item.escolha) linhas.push(`   ${item.escolha.rotulo}: ${item.escolha.valor}`);
     const extras = (item.adicionais || []).filter((a) => a.quantidade > 0);
     if (extras.length) {
       linhas.push(`   Adicionais: ${extras.map((a) => `${a.quantidade}x ${a.nome}`).join(", ")}`);

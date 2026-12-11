@@ -25,7 +25,7 @@ export function DetalhesItem({ item }) {
   const extras = (item.adicionais || []).filter((a) => a.quantidade > 0);
   return (
     <>
-      {item.inclusa && <p className={styles.detalhe}>Com {item.inclusa}</p>}
+      {item.escolha && <p className={styles.detalhe}>{item.escolha.rotulo}: {item.escolha.valor}</p>}
       {extras.length > 0 && (
         <p className={styles.detalhe}>
           Adicionais: {extras.map((a) => `${a.quantidade} ${a.nome}`).join(", ")}

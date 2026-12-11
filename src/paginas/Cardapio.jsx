@@ -56,6 +56,7 @@ export default function Cardapio() {
       {selecionado && (
         <ModalAdicionais
           item={selecionado}
+          escolha={selecionado.escolha ?? atual.escolha}
           aceitaAdicionais={atual.aceitaAdicionais}
           onAdicionar={confirmar}
           onFechar={fechar}
