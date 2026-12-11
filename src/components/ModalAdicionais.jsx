@@ -7,7 +7,7 @@ import { ADICIONAIS } from "../dados/cardapio";
 import { formatarPreco, totalDoItem } from "../utils/pedido";
 import styles from "./ModalAdicionais.module.css";
 
-export default function ModalAdicionais({ item, escolha, aceitaAdicionais, onAdicionar, onFechar }) {
+export default function ModalAdicionais({ item, escolha, aceitaAdicionais, aceitaObservacao, onAdicionar, onFechar }) {
   const [adicionais, setAdicionais] = useState(() =>
     aceitaAdicionais ? ADICIONAIS.map((a) => ({ ...a, quantidade: 0 })) : [],
   );
@@ -88,14 +88,18 @@ export default function ModalAdicionais({ item, escolha, aceitaAdicionais, onAdi
           </>
         )}
 
-        <h3>Observação</h3>
-        <textarea
-          className={styles.observacao}
-          placeholder="ex: tirar cebola"
-          maxLength={200}
-          value={observacao}
-          onChange={(e) => setObservacao(e.target.value)}
-        />
+        {aceitaObservacao && (
+          <>
+            <h3>Observação</h3>
+            <textarea
+              className={styles.observacao}
+              placeholder="ex: tirar cebola"
+              maxLength={200}
+              value={observacao}
+              onChange={(e) => setObservacao(e.target.value)}
+            />
+          </>
+        )}
 
         <div className={styles.rodape}>
           <div className={styles.subtotal}>

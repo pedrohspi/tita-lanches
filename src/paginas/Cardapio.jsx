@@ -58,6 +58,7 @@ export default function Cardapio() {
           item={selecionado}
           escolha={selecionado.escolha ?? atual.escolha}
           aceitaAdicionais={atual.aceitaAdicionais}
+          aceitaObservacao={atual.aceitaObservacao}
           onAdicionar={confirmar}
           onFechar={fechar}
         />

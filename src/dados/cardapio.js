@@ -22,6 +22,7 @@ export const CARDAPIO = [
     id: "lanches",
     nome: "Lanches",
     aceitaAdicionais: true,
+    aceitaObservacao: true,
     escolha: ESCOLHA_LANCHE,
     itens: [
       { id: "especial-da-casa", nome: "Especial da Casa", preco: 23.0, descricao: "2 hambúrgueres, frango desfiado, 2 ovos, bacon, calabresa, salsicha, queijo, presunto e salada", imagem: "especial-da-casa.jpg" },
@@ -39,6 +40,7 @@ export const CARDAPIO = [
     id: "bebidas",
     nome: "Bebidas",
     aceitaAdicionais: false,
+    aceitaObservacao: false,
     itens: [
       { id: "coca-lata", nome: "Coca-Cola lata", preco: 6.0, descricao: "Lata 350ml", imagem: "lata-coca.jpg" },
       { id: "guarana-lata", nome: "Guaraná lata", preco: 6.0, descricao: "Lata 350ml", imagem: "lata-guarana.jpg" },
