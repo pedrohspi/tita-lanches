@@ -87,6 +87,7 @@ export default function Dados() {
                 <div className={styles.pix}>
                   <div>
                     <strong>{CONFIG.pix.chave}</strong>
+                    <small>{CONFIG.pix.banco}</small>
                     <small>{CONFIG.pix.titular}</small>
                   </div>
                   <Botao variante="copiar" onClick={copiarPix}>

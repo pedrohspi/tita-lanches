@@ -2,7 +2,7 @@ export const CONFIG = {
   nomeLoja: "Tita Lanches",
 
   // 55 + DDD + número, só dígitos
-  whatsapp: "558499322459",
+  whatsapp: "5584999527752",
 
   // Bairros atendidos e taxa de entrega (R$)
   taxasEntrega: {
@@ -15,9 +15,10 @@ export const CONFIG = {
     "Boa Vista": 5,
   },
 
-  // TODO: confirmar chave e titular
+  // TODO: confirmar titular
   pix: {
-    chave: "121.202.112-00",
+    chave: "70725294469",
+    banco: "Santander",
     titular: "Vicente Neto da Silva",
   },
 
