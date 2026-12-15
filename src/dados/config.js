@@ -15,11 +15,10 @@ export const CONFIG = {
     "Boa Vista": 5,
   },
 
-  // TODO: confirmar titular
   pix: {
     chave: "70725294469",
     banco: "Santander",
-    titular: "Vicente Neto da Silva",
+    titular: "Vicente Antonio da Silva Neto",
   },
 
   formasPagamento: ["Dinheiro", "Pix", "Cartão (na entrega)"],
